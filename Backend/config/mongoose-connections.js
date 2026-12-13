@@ -41,7 +41,8 @@ async function connectDB() {
         cached.conn = await cached.promise;
     } catch (err) {
         cached.promise = null;
-        dbgr('MongoDB Connection Error:', err.message);
+        console.error("MongoDB Error Name:", err.name);
+        console.error("MongoDB Error Message:", err.message);
         throw err;
     }
     return cached.conn;
